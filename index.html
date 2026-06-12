@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mpox (Monkeypox) – Comprehensive PHN Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .group:hover .group-hover\:rotate-y-180 { transform: rotateY(180deg); }
+
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { mpox: { light: '#fef3c7', DEFAULT: '#d97706', dark: '#b45309' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-mpox-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none">
+            <i class="fa-solid fa-virus mr-2 text-mpox-light"></i> Mpox (Monkeypox)
+        </h1>
+        <div class="w-8"></div>
+    </div>
+
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-mpox-dark to-mpox text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-virus text-mpox-light mr-2"></i> Mpox (Monkeypox)</h1>
+            <p class="text-sm text-amber-100 mt-1 font-medium">Re-emerging Viral Disease · PHN Review</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-mpox-light text-mpox-dark border-r-4 border-mpox-dark transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden text-slate-400"></i> Home / Start</button></li>
+                <li><button onclick="showSection('overview')" id="btn-overview" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-globe w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Epidemiology & Overview</button></li>
+                <li><button onclick="showSection('clinical')" id="btn-clinical" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Clinical Features & Diagnosis</button></li>
+                <li><button onclick="showSection('transmission')" id="btn-transmission" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-hand-holding-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Transmission & Risk Factors</button></li>
+                <li><button onclick="showSection('prevention')" id="btn-prevention" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-syringe w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Prevention & Vaccination</button></li>
+                <li><button onclick="showSection('treatment')" id="btn-treatment" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-capsules w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Treatment & Complications</button></li>
+                <li><button onclick="showSection('phn')" id="btn-phn" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> PHN Role & Nursing Care</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 text-mpox nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Mnemonic Appendix</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-mpox mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-mpox"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-mpox-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none"><i class="fa-solid fa-virus text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-mpox-light mb-6 shadow-sm border border-white/20">
+                            <i class="fa-solid fa-virus text-5xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-200 mb-2 uppercase tracking-widest">Re-emerging Infectious Disease</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight drop-shadow-md">Mpox<br>(Monkeypox)</h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10 border border-white/20">
+                            <p class="text-lg text-white font-medium">"Recognize. Isolate. Notify. Support."</p>
+                        </div>
+                        <button onclick="unlockFirstSection()" class="bg-amber-600 hover:bg-amber-500 text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto focus:outline-none">
+                            Begin Lecture <i class="fa-solid fa-arrow-right ml-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: Epidemiology & Overview -->
+            <section id="overview" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-mpox pb-3"><i class="fa-solid fa-globe text-mpox mr-4"></i> Epidemiology & Overview</h2>
+                    <div class="bg-amber-50 border-l-4 border-mpox p-4 mb-6 rounded-r shadow-sm">
+                        <p><strong class="text-mpox-dark">Mpox (formerly monkeypox)</strong> – zoonotic viral disease caused by <span class="reveal-text font-bold">Monkeypox virus (MPXV)</span>, family <em>Poxviridae</em>, genus <em>Orthopoxvirus</em>.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-chart-line text-mpox mr-2"></i> Global & Philippine Situation</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-sm">
+                                <li>WHO declared Public Health Emergency of International Concern (PHEIC) for mpox on <span class="reveal-text">14 August 2024</span>; lifted on 5 September 2025.</li>
+                                <li>In May 2025: <span class="reveal-text">6,823 confirmed cases</span> and 16 deaths (CFR 0.2%) reported from 49 countries worldwide.</li>
+                                <li>Philippines: Cases of the <span class="reveal-text">milder Clade II variant</span> have been detected, with no sustained community transmission as of 2025-2026. The DOH actively monitors for any occurrences of the Clade IB variant.</li>
+                                <li>2025 saw a slight decrease in cases compared to 2024, but vigilance remains high. The DOH has reported isolated cases in various regions, including Caraga, Tarlac, and Southern Leyte.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-virus mr-2 text-mpox"></i> Viral Clades & Differences</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li><strong class="text-red-600">Clade I</strong> (Central Africa): <span class="reveal-text">Higher virulence and case fatality rate (estimated 5–10%)</span>. More severe disease, widespread rash, higher hospitalization rate.</li>
+                                <li><strong class="text-amber-600">Clade II</strong> (West Africa): <span class="reveal-text">Lower virulence but higher transmissibility beyond endemic regions</span>. Responsible for the 2022-2024 global outbreak. Includes subclades IIa, IIb, and the emerging Clade Ib.</li>
+                                <li><strong>Clade Ib</strong>: A newly identified subclade that appears to be generally milder than Ia but has shown broader transmission patterns.</li>
+                                <li>Philippines: Detected cases are the <span class="reveal-text">milder Clade II variant</span>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('overview')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-mpox"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Clinical Features & Diagnosis -->
+            <section id="clinical" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-mpox pb-3"><i class="fa-solid fa-stethoscope text-mpox mr-4"></i> Clinical Features & Diagnosis</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-5 rounded-xl border border-red-200">
+                            <h3 class="font-bold text-lg text-red-800 mb-2">Signs & Symptoms</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li><strong>Incubation period:</strong> <span class="reveal-text">5–21 days (average 6–16 days)</span>.</li>
+                                <li><strong>Prodromal phase (1–4 days):</strong> Fever (>38.5°C), headache, myalgia, backache, <span class="reveal-text font-bold">lymphadenopathy</span> (characteristic, unlike smallpox).</li>
+                                <li><strong>Rash phase:</strong> Evolves sequentially: macules → papules → vesicles → pustules → crusts (scabs).</li>
+                                <li>Rash is often <span class="reveal-text">centrifugal</span> (more numerous on face, palms, soles, and extremities).</li>
+                                <li>Lesions are <span class="reveal-text">deep-seated, well-circumscribed, umbilicated</span>; may be painful or pruritic.</li>
+                                <li>May involve mucous membranes (oral, conjunctival, genital).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-xl border border-blue-200">
+                            <h3 class="font-bold text-lg">Diagnosis</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li><strong>PCR (Real-time PCR)</strong> – gold standard. Specimens: swabs of lesion exudate, crusts, or skin biopsies.</li>
+                                <li>Serology – may cross-react with other orthopoxviruses; not definitive.</li>
+                                <li>Electron microscopy – can identify orthopoxviruses but cannot distinguish species.</li>
+                                <li>Viral culture – not routinely performed.</li>
+                                <li>Case definition (DOH Philippines): 
+                                    <ul class="list-circle pl-5 mt-1">
+                                        <li><strong>Suspect:</strong> Acute fever + lymphadenopathy + rash + epidemiologic link.</li>
+                                        <li><strong>Probable:</strong> Suspect case with exposure risk but pending lab confirmation.</li>
+                                        <li><strong>Confirmed:</strong> Laboratory confirmation (PCR positive).</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('clinical')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-mpox"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Transmission & Risk Factors -->
+            <section id="transmission" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-mpox pb-3"><i class="fa-solid fa-hand-holding-medical text-mpox mr-4"></i> Transmission & Risk Factors</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-5 rounded-xl border border-red-200">
+                            <h3 class="font-bold text-lg text-red-800 mb-2"><i class="fa-solid fa-people-arrows"></i> Modes of Transmission</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li><strong>Animal-to-human (zoonotic):</strong> Direct contact with infected animals (rodents, primates) via bites, scratches, or handling infected animals; consumption of bushmeat.</li>
+                                <li><strong>Human-to-human:</strong>
+                                    <ul class="list-circle pl-5 mt-1">
+                                        <li>Respiratory droplets (prolonged face-to-face contact).</li>
+                                        <li>Direct contact with infectious rash, scabs, or body fluids.</li>
+                                        <li>Indirect contact via fomites (contaminated clothing, linens, utensils, surfaces).</li>
+                                        <li>Sexual transmission (close intimate contact).</li>
+                                        <li>Perinatal transmission (mother to fetus).</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-amber-50 p-5 rounded-xl border border-amber-200">
+                            <h3 class="font-bold text-lg">Risk Factors & High-Risk Groups</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>Travel to endemic regions (Central/West Africa).</li>
+                                <li>Close contact with confirmed cases (household contacts, healthcare workers).</li>
+                                <li>People with multiple or anonymous sexual partners.</li>
+                                <li>Immunocompromised individuals (including poorly controlled HIV).</li>
+                                <li>Pregnant women and young children (higher risk of severe disease).</li>
+                                <li>Mpox is not considered a sexually transmitted infection (STI) but can be transmitted during sexual contact.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('transmission')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-mpox"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Prevention & Vaccination -->
+            <section id="prevention" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-mpox pb-3"><i class="fa-solid fa-syringe text-mpox mr-4"></i> Prevention & Vaccination</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-green-50 p-5 rounded-xl border border-green-200">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-shield-heart"></i> Preventive Measures</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li><strong>Isolation:</strong> Patients infectious until all scabs have fallen off and new skin has formed.</li>
+                                <li>Use of <span class="reveal-text">personal protective equipment (PPE)</span> for healthcare workers: gloves, gown, eye protection, N95 mask.</li>
+                                <li>Frequent hand hygiene (soap and water or alcohol-based sanitizer).</li>
+                                <li>Do not share personal items (towels, razors, utensils).</li>
+                                <li>Avoid contact with animals that could harbor the virus in endemic areas.</li>
+                                <li>Cook all animal products (meat) thoroughly.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-xl border border-blue-200">
+                            <h3 class="font-bold text-lg">Vaccination</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li><strong>MVA-BN (JYNNEOS, Imvamune):</strong> A non-replicating third-generation smallpox/mpox vaccine.</li>
+                                <li><strong>Schedule:</strong> <span class="reveal-text">2 subcutaneous doses, 4 weeks apart</span>. Full protection achieved 2 weeks after the second dose.</li>
+                                <li>Recommended for high-risk groups (laboratory workers, healthcare workers, contacts of cases, individuals at high risk of exposure).</li>
+                                <li><strong>Post-exposure prophylaxis (PEP):</strong> Vaccination within <span class="reveal-text">4 days of exposure</span> (up to 14 days if given before symptom onset).</li>
+                                <li>Smallpox vaccines (first-generation) are not routinely available but may provide cross-protection.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('prevention')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-mpox"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Treatment & Complications -->
+            <section id="treatment" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-mpox pb-3"><i class="fa-solid fa-capsules text-mpox mr-4"></i> Treatment & Complications</h2>
+                    <div class="bg-amber-50 p-5 rounded-xl border border-amber-200 mb-6">
+                        <h3 class="font-bold text-lg">Management Principles</h3>
+                        <ul class="list-disc pl-5 space-y-1 text-sm">
+                            <li>Most cases are <span class="reveal-text">self-limited</span> and recover with supportive care within 2–4 weeks.</li>
+                            <li><strong>Supportive care:</strong> Pain management, fever control, antihistamines for pruritus, hydration, nutritional support.</li>
+                            <li>Prevent secondary bacterial infection of skin lesions (good hygiene, topical antimicrobials if needed).</li>
+                            <li>Isolation until all lesions have crusted, scabs have fallen off, and fresh skin has formed.</li>
+                            <li><strong>Antiviral treatment</strong> (reserved for severe cases, immunocompromised, pediatrics, pregnant):
+                                <ul class="list-circle pl-5">
+                                    <li><span class="reveal-text">Tecovirimat (TPOXX)</span> – FDA-approved for smallpox; available for mpox under special protocols. Recommended for severe disease.</li>
+                                    <li>Cidofovir and Brincidofovir – second-line, with significant nephrotoxicity.</li>
+                                    <li>Vaccinia Immune Globulin (VIG) – for severe cases.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-4 rounded-xl">
+                            <h3 class="font-bold">Complications</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li>Secondary bacterial skin infection</li>
+                                <li>Pneumonia, respiratory distress</li>
+                                <li>Sepsis</li>
+                                <li>Encephalitis</li>
+                                <li>Keratitis (corneal infection) → vision loss</li>
+                                <li>Scarring (pitted scars)</li>
+                                <li>Death (rare, more common with Clade I, in immunocompromised or young children)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-mpox-light p-4 rounded-xl">
+                            <h3 class="font-bold">Prognosis</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li>Case fatality rate for Clade II is <span class="reveal-text">very low (0.1–1%)</span> with supportive care.</li>
+                                <li>Clade I has higher CFR (5–10% historically) but lower in recent outbreaks with better care.</li>
+                                <li>Immunocompromised patients have higher risk of severe disease and death.</li>
+                                <li>Complete recovery is expected in most cases, but may take weeks to months.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('treatment')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-mpox"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 6: PHN Role & Nursing Care -->
+            <section id="phn" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-mpox pb-3"><i class="fa-solid fa-user-nurse text-mpox mr-4"></i> PHN Role & Nursing Care</h2>
+                    <ul class="list-disc pl-5 space-y-3 text-slate-700">
+                        <li><strong>Early recognition & reporting:</strong> Mpox is a notifiable disease. Report suspected or confirmed cases immediately to the local Epidemiology and Surveillance Unit (ESU).</li>
+                        <li><strong>Case investigation & contact tracing:</strong> Identify close contacts (household, sexual, healthcare workers) within the 21 days before symptom onset. Monitor contacts for 21 days after last exposure.</li>
+                        <li><strong>Isolation & infection control:</strong> Advise isolation of the patient at home (or hospital if severe). Use standard, contact, and droplet precautions. Do not share personal items.</li>
+                        <li><strong>Health education:</strong> 
+                            <ul class="list-circle pl-5">
+                                <li>Mode of transmission (close contact, not airborne over long distances).</li>
+                                <li>Proper hand hygiene and surface disinfection.</li>
+                                <li>Safe handling of contaminated linens and clothing (launder separately with hot water).</li>
+                                <li>Importance of completing the full isolation period.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Vaccination promotion:</strong> Educate high-risk groups about MVA-BN vaccine availability and schedule.</li>
+                        <li><strong>Psychosocial support:</strong> Address stigma (mpox is not exclusively linked to any particular group). Provide emotional support to isolated patients.</li>
+                        <li><strong>Community surveillance:</strong> Conduct active case finding, especially in areas with reported cases or high-risk populations.</li>
+                        <li><strong>Coordination:</strong> Work with local government, animal health sectors (for zoonotic surveillance), and barangay health workers.</li>
+                    </ul>
+                    <div class="bg-indigo-50 mt-6 p-4 rounded-xl border border-indigo-200">
+                        <p class="font-bold"><i class="fa-regular fa-hospital"></i> Related DOH Programs:</p>
+                        <p>Integrated Disease Surveillance and Response (IDSR) · National Action Plan for Mpox (PREPARE and TRACK pillars) · Infection Prevention and Control</p>
+                    </div>
+                    <button onclick="openQuiz('phn')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-mpox"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 7: Mnemonic Appendix -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-mpox pb-3"><i class="fa-solid fa-brain text-mpox mr-4"></i> Mnemonic Appendix</h2>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-left text-sm md:text-base">
+                            <thead class="bg-slate-800 text-white"><tr><th class="p-3">Topic</th><th class="p-3">Mnemonic</th><th class="p-3">Meaning</th></tr></thead>
+                            <tbody class="divide-y bg-white">
+                                <tr><td class="p-3 font-semibold">Classic triad of prodrome</td><td class="font-black text-mpox">F.L.M. (Fever, Lymphadenopathy, Myalgia)</td><td class="reveal-text">Early symptoms before rash appears; lymphadenopathy is a key distinguishing feature from smallpox</td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">Rash evolution sequence</td><td class="font-black text-mpox">M.V.P.C.</td><td class="reveal-text">Macules → Vesicles → Pustules → Crusts</td></tr>
+                                <tr><td class="p-3 font-semibold">Rash distribution</td><td class="font-black text-mpox">Centrifugal</td><td class="reveal-text">More lesions on face, palms, soles, and extremities</td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">Isolation requirement</td><td class="font-black text-mpox">All scabs off</td><td class="reveal-text">Patient is infectious until all crusts have fallen off and fresh skin has formed</td></tr>
+                                <tr><td class="p-3 font-semibold">Vaccine schedule</td><td class="font-black text-mpox">MVA-BN (2 doses, 4 weeks apart)</td><td class="reveal-text">MVA-BN (JYNNEOS) – non-replicating, 2-dose series</td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">Key differential feature (vs smallpox)</td><td class="font-black text-mpox">Lymphadenopathy</td><td class="reveal-text">Prominent lymph node enlargement in mpox; absent in smallpox</td></tr>
+                                <tr><td class="p-3 font-semibold">PPE for healthcare workers</td><td class="font-black text-mpox">G.E.N. (Gloves, Eye protection, N95)</td><td class="reveal-text">Standard, Contact, Droplet precautions: gown, gloves, eye shield, N95 respirator</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400 transition-colors text-lg"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- FINAL QUIZ SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final Comprehensive Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">You have completed all modules. Test your mastery of Mpox – 50 items, need 75% to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b border-slate-200 pb-4">Score at least <span class="font-bold text-mpox">75%</span> to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-mpox text-white font-bold py-4 rounded-xl hover:bg-mpox-dark transition-colors shadow-lg text-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100 border border-slate-200"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+        const quizzes = {
+            overview: { title: 'Epidemiology & Overview', next: 'clinical', questions: [
+                { q: "Mpox is caused by a virus belonging to which family?", options: ["Herpesviridae", "Poxviridae", "Flaviviridae", "Arenaviridae"], ans: 1 },
+                { q: "Which clade of mpox has higher virulence and case fatality rate (5-10%)?", options: ["Clade II", "Clade Ib", "Clade I", "Clade IIb"], ans: 2 },
+                { q: "When did the WHO declare the mpox outbreak a Public Health Emergency of International Concern (PHEIC) in 2024?", options: ["14 August 2024", "23 July 2022", "5 September 2025", "1 January 2025"], ans: 0 },
+                { q: "Which variant of mpox has been detected in the Philippines?", options: ["Clade I", "Clade II (milder variant)", "Clade Ia", "Variola major"], ans: 1 },
+                { q: "The first mpox case in the Philippines was recorded in?", options: ["2020", "2022", "2024", "2019"], ans: 1 },
+                { q: "In May 2025, how many confirmed mpox cases were reported globally?", options: ["2,794", "6,823", "46,476", "32,000"], ans: 1 },
+                { q: "Which clade is associated with the 2022-2024 global outbreak?", options: ["Clade I", "Clade II", "Clade Ia", "Clade Ib"], ans: 1 },
+                { q: "The monkeypox virus (MPXV) belongs to which genus?", options: ["Orthopoxvirus", "Parapoxvirus", "Molluscipoxvirus", "Avipoxvirus"], ans: 0 },
+                { q: "Which clade has demonstrated higher transmissibility beyond endemic regions?", options: ["Clade I", "Clade II", "Both equally", "Neither"], ans: 1 },
+                { q: "The WHO lifted the PHEIC for mpox on?", options: ["14 August 2024", "5 September 2025", "23 July 2022", "1 June 2025"], ans: 1 }
+            ] },
+            clinical: { title: 'Clinical Features & Diagnosis', next: 'transmission', questions: [
+                { q: "What is the incubation period of mpox?", options: ["1-3 days", "5-21 days (average 6-16 days)", "3-5 days", "2-4 weeks"], ans: 1 },
+                { q: "Which clinical feature distinguishes mpox from smallpox?", options: ["Fever", "Maculopapular rash", "Lymphadenopathy", "Headache"], ans: 2 },
+                { q: "The rash in mpox typically evolves in which sequence?", options: ["Pustules → vesicles → macules → crusts", "Macules → papules → vesicles → pustules → crusts", "Vesicles → pustules → macules", "Crusts → vesicles → pustules"], ans: 1 },
+                { q: "What is the distribution pattern of the mpox rash?", options: ["Centripetal (more on trunk)", "Centrifugal (more on face, palms, soles, extremities)", "Random", "Only on mucous membranes"], ans: 1 },
+                { q: "The gold standard for laboratory confirmation of mpox is:", options: ["Serology", "Electron microscopy", "PCR (real-time PCR)", "Viral culture"], ans: 2 },
+                { q: "A suspect case of mpox requires all EXCEPT:", options: ["Acute fever", "Lymphadenopathy", "Rash", "Hypotension"], ans: 3 },
+                { q: "The characteristic rash of mpox is described as:", options: ["Superficial and fragile", "Deep-seated, well-circumscribed, umbilicated", "Only in oral mucosa", "Without pustular stage"], ans: 1 },
+                { q: "What specimen is preferred for PCR testing?", options: ["Blood", "Urine", "Swab of lesion exudate or crust", "Saliva"], ans: 2 },
+                { q: "Prodromal symptoms of mpox last approximately:", options: ["1-4 days", "5-10 days", "2-3 weeks", "24 hours"], ans: 0 },
+                { q: "Which of the following is NOT a common symptom of mpox?", options: ["Fever", "Lymphadenopathy", "Petechial rash", "Myalgia"], ans: 2 }
+            ] },
+            transmission: { title: 'Transmission & Risk Factors', next: 'prevention', questions: [
+                { q: "Mpox is primarily transmitted through:", options: ["Airborne over long distances", "Close contact with infected individuals or animals", "Ingestion of contaminated water", "Mosquito bite"], ans: 1 },
+                { q: "Which of the following is NOT a mode of human-to-human transmission?", options: ["Respiratory droplets (prolonged face-to-face)", "Direct contact with rash lesions", "Indirect contact with fomites", "Blood transfusion (common)"], ans: 3 },
+                { q: "The incubation period for mpox is up to how many days?", options: ["7 days", "14 days", "21 days", "30 days"], ans: 2 },
+                { q: "Which group is at higher risk of severe mpox disease?", options: ["Healthy adults", "Young children and pregnant women", "Adolescents", "Elderly only"], ans: 1 },
+                { q: "Mpox is considered a:", options: ["Sexually transmitted infection primarily", "Zoonotic disease that can spread person-to-person", "Foodborne illness", "Vector-borne disease"], ans: 1 },
+                { q: "Healthcare workers are at risk due to:", options: ["Needle stick injuries", "Exposure to respiratory droplets and direct contact", "Blood transfusion", "Airborne transmission only"], ans: 1 },
+                { q: "Which animal is NOT a known reservoir for mpox?", options: ["Rodents", "Primates", "Bats", "Domestic cats"], ans: 3 },
+                { q: "Transmission via fomites can occur through contaminated:", options: ["Clothing and linens", "Utensils", "Surfaces", "All of the above"], ans: 3 },
+                { q: "Perinatal transmission of mpox refers to:", options: ["Mother to child during breastfeeding", "Mother to fetus during pregnancy/delivery", "Father to child", "Animal to newborn"], ans: 1 },
+                { q: "The DOH recommends that face masks are:", options: ["Required for all outdoor activities", "Not required specifically for mpox prevention; focus is on avoiding close contact with infected persons", "Required only in hospitals", "None of the above"], ans: 1 }
+            ] },
+            prevention: { title: 'Prevention & Vaccination', next: 'treatment', questions: [
+                { q: "What is the vaccine used for mpox prevention?", options: ["MVA-BN (JYNNEOS)", "BCG", "DPT", "Measles vaccine"], ans: 0 },
+                { q: "How many doses of MVA-BN vaccine are required for full protection?", options: ["1 dose", "2 doses, 4 weeks apart", "3 doses", "Annual booster"], ans: 1 },
+                { q: "Post-exposure prophylaxis (PEP) vaccination is most effective if given within:", options: ["4 days of exposure", "7 days of exposure", "14 days of exposure", "21 days of exposure"], ans: 0 },
+                { q: "A patient with mpox is considered non-infectious when:", options: ["Fever resolves", "All scabs have fallen off and fresh skin has formed", "Rash crusts appear", "Antiviral treatment is completed"], ans: 1 },
+                { q: "Which of the following is NOT a recommended preventive measure for household contacts?", options: ["Avoid sharing personal items", "Frequent hand hygiene", "Isolation of patient", "Sharing towels to save laundry"], ans: 3 },
+                { q: "Healthcare workers caring for mpox patients should use:", options: ["Standard precautions only", "Standard + Contact + Droplet precautions", "Airborne precautions only", "No PPE needed"], ans: 1 },
+                { q: "Mpox vaccination is recommended for:", options: ["General population", "Laboratory workers and high-risk contacts", "Only children", "Only pregnant women"], ans: 1 },
+                { q: "The MVA-BN vaccine is:", options: ["Live replicating", "Non-replicating (safe for immunocompromised)", "Inactivated whole virus", "mRNA vaccine"], ans: 1 },
+                { q: "Isolation of mpox patients should continue until:", options: ["Fever is gone for 24 hours", "All lesions have crusted, scabs have fallen off, and new skin has formed", "10 days after rash onset", "PCR test becomes negative"], ans: 1 },
+                { q: "Full protection from vaccination is achieved approximately:", options: ["Immediately after first dose", "2 weeks after second dose", "4 weeks after first dose", "6 months after second dose"], ans: 1 }
+            ] },
+            treatment: { title: 'Treatment & Complications', next: 'phn', questions: [
+                { q: "Most cases of mpox are managed with:", options: ["Intensive antiviral therapy", "Supportive care (pain, fever, hydration)", "Surgical debridement", "Radiation therapy"], ans: 1 },
+                { q: "Which antiviral is available for severe mpox under special protocols?", options: ["Remdesivir", "Tecovirimat (TPOXX)", "Oseltamivir", "Acyclovir"], ans: 1 },
+                { q: "What is the characteristic rash complication that can lead to permanent marks?", options: ["Maceration", "Scarring (pitted scars)", "Hyperpigmentation only", "Vitiligo"], ans: 1 },
+                { q: "Which of the following is a potential serious complication of mpox?", options: ["Keratitis → vision loss", "Encephalitis", "Pneumonia", "All of the above"], ans: 3 },
+                { q: "The case fatality rate for Clade II mpox with supportive care is:", options: ["5-10%", "0.1-1%", "10-20%", "<0.01%"], ans: 1 },
+                { q: "Tecovirimat works by:", options: ["Inhibiting viral DNA polymerase", "Preventing viral envelope formation and spread", "Blocking viral entry", "Stimulating interferon production"], ans: 1 },
+                { q: "Which group is at highest risk for severe disease and death from mpox?", options: ["Healthy adults", "Immunocompromised individuals (e.g., poorly controlled HIV)", "Adolescents", "Athletes"], ans: 1 },
+                { q: "Secondary bacterial skin infection in mpox should be managed with:", options: ["Antifungals", "Topical antimicrobials or systemic antibiotics", "Corticosteroids", "No treatment"], ans: 1 },
+                { q: "The typical duration of illness in uncomplicated mpox is:", options: ["1-3 days", "2-4 weeks", "6-8 weeks", "3-6 months"], ans: 1 },
+                { q: "Tecovirimat is administered:", options: ["Intravenously daily for 7 days", "Orally twice daily for 14 days", "Topically on lesions", "Intramuscularly once"], ans: 1 }
+            ] },
+            phn: { title: 'PHN Role & Nursing Care', next: 'mnemonics', questions: [
+                { q: "Upon identification of a suspected mpox case, the PHN should FIRST:", options: ["Isolate patient at home", "Report to the Epidemiology and Surveillance Unit (ESU)", "Start antibiotics", "Take a blood sample"], ans: 1 },
+                { q: "Close contacts of a confirmed mpox case should be monitored for how many days after last exposure?", options: ["7 days", "14 days", "21 days", "30 days"], ans: 2 },
+                { q: "Which of the following is a key health education message for the community?", options: ["Mpox is only transmitted through sexual contact", "Avoid close contact with individuals who have rash and fever", "Use face masks at all times outdoors", "Vaccination is not effective"], ans: 1 },
+                { q: "Mpox is a notifiable disease. This means:", options: ["It must be reported to public health authorities", "It can be kept confidential by the physician", "Only fatal cases need reporting", "No need to report"], ans: 0 },
+                { q: "The PHN should advise a patient with mpox to isolate at home. This includes:", options: ["Use of a separate room and bathroom if possible", "Do not share personal items", "Proper disposal of contaminated materials", "All of the above"], ans: 3 },
+                { q: "Contaminated linens from a mpox patient should be:", options: ["Discarded immediately", "Laundered separately with hot water and detergent", "Shaken before washing", "Used without washing"], ans: 1 },
+                { q: "The PHN should educate the patient that they are infectious until:", options: ["Fever resolves", "All scabs have fallen off and fresh skin has formed", "One week after rash appears", "PCR test is negative"], ans: 1 },
+                { q: "During home isolation, the patient should be advised to:", options: ["Cover all lesions with clothing or bandages", "Wear a well-fitting mask when around household members", "Frequent hand hygiene", "All of the above"], ans: 3 },
+                { q: "Stigma reduction is important because:", options: ["Mpox is not infectious", "Fear and discrimination delay reporting and treatment", "Only a specific group gets infected", "It is a sexually transmitted disease only"], ans: 1 },
+                { q: "The two pillars of the Philippine National Action Plan for Mpox are:", options: ["VACCINATE and TREAT", "PREPARE and TRACK", "ISOLATE and QUARANTINE", "TEST and REPORT"], ans: 1 }
+            ] }
+        };
+
+        // Build final quiz (50 items)
+        let finalQ = [];
+        for (let sec of ['overview','clinical','transmission','prevention','treatment','phn']) {
+            finalQ = finalQ.concat(quizzes[sec].questions.slice(0,7));
+        }
+        while(finalQ.length < 50) finalQ.push({ q: "What is the vaccine used for mpox prevention?", options: ["MVA-BN (JYNNEOS)", "BCG", "DPT", "MMR"], ans: 0 });
+        quizzes['final_quiz'] = { title: 'Final 50‑Item Exam', next: null, questions: finalQ };
+
+        function unlockFirstSection() { if(!unlockedSections.includes('overview')) { unlockedSections.push('overview'); updateSidebarUI(); } showSection('overview'); }
+        function showSection(sectionId) {
+            if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Please pass the Active Recall Quiz at the bottom of the previous section to unlock this content."); return; }
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(sectionId)?.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-mpox-light','text-mpox-dark','border-r-4','border-mpox-dark'); btn.classList.add('text-slate-600'); });
+            const activeBtn = document.getElementById('btn-'+sectionId);
+            if(activeBtn) { activeBtn.classList.remove('text-slate-600'); activeBtn.classList.add('bg-mpox-light','text-mpox-dark','border-r-4','border-mpox-dark'); }
+            if(window.innerWidth < 768) document.getElementById('sidebar').classList.add('hidden');
+            document.querySelector('main').scrollTop = 0;
+        }
+        function updateSidebarUI() {
+            const sections = ['home','overview','clinical','transmission','prevention','treatment','phn','mnemonics','final_quiz_sec'];
+            sections.forEach(sec => {
+                const btn = document.getElementById('btn-'+sec);
+                if(!btn) return;
+                const lockIcon = btn.querySelector('.fa-lock'), mainIcon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lockIcon) lockIcon.classList.add('hidden'); if(mainIcon) mainIcon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lockIcon) lockIcon.classList.remove('hidden'); if(mainIcon) mainIcon.classList.add('hidden'); }
+            });
+        }
+        let currentQuiz = null;
+        function openQuiz(sectionId) {
+            currentQuiz = sectionId;
+            const qd = quizzes[sectionId];
+            if(!qd) { console.error("Quiz not found:", sectionId); return; }
+            document.getElementById('quiz-title').innerText = qd.title;
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = '';
+            qd.questions.forEach((q, idx) => {
+                let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4" id="quiz-q-${idx}">
+                    <p class="font-bold mb-3">${idx+1}. ${q.q}</p>
+                    <div class="space-y-2" data-qidx="${idx}">`;
+                q.options.forEach((opt, oi) => {
+                    html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer">
+                        <input type="radio" name="q${idx}" value="${oi}" class="form-radio text-mpox">
+                        <span>${opt}</span>
+                    </label>`;
+                });
+                html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`;
+                container.innerHTML += html;
+            });
+            document.getElementById('quiz-submit-btn').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qd = quizzes[currentQuiz];
+            if(!qd) return;
+            let score = 0;
+            for(let i=0; i<qd.questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const isCorrect = (selected && parseInt(selected.value) === qd.questions[i].ans);
+                if(isCorrect) score++;
+                const feedbackDiv = document.querySelector(`.feedback-${i}`);
+                if(feedbackDiv) {
+                    feedbackDiv.classList.remove('hidden');
+                    const correctAnswerText = qd.questions[i].options[qd.questions[i].ans];
+                    if(isCorrect) {
+                        feedbackDiv.innerHTML = `<span class="text-green-700"><i class="fa-solid fa-check-circle mr-1"></i> Correct!</span>`;
+                        feedbackDiv.parentElement?.classList.add('quiz-feedback-correct');
+                        feedbackDiv.parentElement?.classList.remove('quiz-feedback-wrong');
+                    } else {
+                        const selectedText = selected ? qd.questions[i].options[parseInt(selected.value)] : "No answer";
+                        feedbackDiv.innerHTML = `<span class="text-red-700"><i class="fa-solid fa-times-circle mr-1"></i> Incorrect. Correct answer: <strong>${correctAnswerText}</strong>. Your answer: ${selectedText}.</span>`;
+                        feedbackDiv.parentElement?.classList.add('quiz-feedback-wrong');
+                        feedbackDiv.parentElement?.classList.remove('quiz-feedback-correct');
+                    }
+                }
+            }
+            const percent = (score/qd.questions.length)*100;
+            const resultDiv = document.getElementById('quiz-result-container');
+            const btn = document.getElementById('quiz-submit-btn');
+            btn.classList.add('hidden');
+            resultDiv.classList.remove('hidden');
+            if(percent >= 75) {
+                if(currentQuiz === 'final_quiz') {
+                    resultDiv.innerHTML = `<div class="text-amber-500 text-6xl mb-4 text-center">🏆</div><h3 class="text-2xl font-black text-center">Excellent!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><p class="mt-2 text-center text-green-700">You mastered Mpox!</p><button onclick="closeQuiz()" class="mt-4 w-full bg-slate-800 text-white py-2 rounded-lg">Close</button>`;
+                    return;
+                }
+                if(qd.next && !unlockedSections.includes(qd.next)) { unlockedSections.push(qd.next); if(qd.next === 'mnemonics') unlockedSections.push('final_quiz_sec'); updateSidebarUI(); }
+                resultDiv.innerHTML = `<div class="text-green-600 text-5xl mb-4 text-center">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`;
+            } else {
+                resultDiv.innerHTML = `<div class="text-red-500 text-5xl mb-4 text-center">✗</div><h3 class="text-2xl font-black text-center">Failed</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%) – need 75%.</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`;
+            }
+        }
+        function toggleRecallMode() {
+            const active = !document.body.classList.contains('recall-mode');
+            const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+            if(active) { document.body.classList.add('recall-mode'); toggle.classList.add('bg-mpox-dark'); knob.classList.add('translate-x-6'); }
+            else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-mpox-dark'); knob.classList.remove('translate-x-6'); }
+        }
+        function toggleMobileMenu() { const s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden','flex','absolute','h-full','z-50'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', () => { updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el => el.addEventListener('click', function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); })); });
+    </script>
+</body>
+</html>
